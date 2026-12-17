@@ -1,0 +1,1806 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>启教 Agent v3.0 - K12 全学段（小学/初中/高中）智能备课与模拟课堂实训平台</title>
+  <link rel="stylesheet" href="styles.css?v=4.0" />
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><i class="orb orb-1"></i><i class="orb orb-2"></i><i class="orb orb-3"></i><i class="orb orb-4"></i></div>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#164c45" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5v-16Z"/><path d="m8 9 1 1 2-2"/></svg>
+        </div>
+        <div><strong>启教 Agent</strong><span>小初高全学段教学实训平台</span></div>
+      </div>
+      <div class="nav-label">工作台</div>
+      <nav class="nav">
+        <button class="nav-item active" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10M9 20v-6h6v6"/></svg>首页</button>
+        <button class="nav-item" data-page="lesson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a3 3 0 0 1 3-3h5v18H7a3 3 0 0 0-3 3V5Z"/><path d="M20 5a3 3 0 0 0-3-3h-5v18h5a3 3 0 0 1 3 3V5Z"/></svg>智能备课<span class="nav-pill">双模式</span></button>
+        <button class="nav-item" data-page="interaction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM16 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M2 20a6 6 0 0 1 12 0M12 20a6 6 0 0 1 10 0"/></svg>课堂互动<span class="nav-pill ai">AI</span></button>
+        <button class="nav-item" data-page="reflect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a8 8 0 1 0 8 8"/><path d="M12 7v5l3 2M15 3h6v6"/></svg>教学反思<span class="nav-pill ai">AI</span></button>
+        <button class="nav-item" data-page="analysis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>学情分析<span class="nav-pill ai">AI</span></button>
+        <button class="nav-item" data-page="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>历史记录<span class="nav-pill" id="navHistoryCount">4</span></button>
+        <div class="nav-label" style="margin-top:8px;padding-left:12px">拓展功能</div>
+        <button class="nav-item" data-page="classroom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>模拟课堂<span class="nav-pill ai">实战</span></button>
+        <button class="nav-item" data-page="textbook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>教材导入<span class="nav-pill">知识库</span></button>
+        <button class="nav-item" data-page="apiconfig"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg>大模型API配置</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="quota">
+          <div class="quota-head"><span>当前选用大模型</span><b id="sidebarModelLabel">DeepSeek</b></div>
+          <div class="sidebar-api-status" id="sidebarApiStatus">🟢 Python 后端引擎就绪</div>
+        </div>
+        <div class="profile profile-editable" onclick="openTeacherProfileModal()" title="点击自定义修改您的教师姓名、签名与头像">
+          <div class="avatar" id="sidebarTeacherAvatar">范</div>
+          <div style="flex:1;min-width:0">
+            <strong id="sidebarTeacherName">罗老师（师范生）</strong>
+            <span id="sidebarTeacherRole">K12 全学段 · 微格实训端</span>
+          </div>
+          <span class="profile-edit-icon">✏️</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb">启教 Agent&nbsp;&nbsp;/&nbsp;&nbsp;<b id="pageName">首页总览</b></div>
+        <div class="top-actions">
+          <div class="theme-switcher-wrap" title="切换平台 UI 外观主题">
+            <span class="theme-icon">🎨</span>
+            <select id="uiThemeSelect" class="theme-select" onchange="switchUiTheme(this.value)" aria-label="切换UI外观主题">
+              <option value="glass">🌊 液态玻璃（默认）</option>
+              <option value="chalk">☀️ 书香黑板（护眼）</option>
+              <option value="dark">🌌 极夜深空（暗色）</option>
+              <option value="blossom">🌸 暖阳春风（亲和）</option>
+              <option value="minimal">💎 极简纯白（教研）</option>
+            </select>
+          </div>
+          <button class="api-status-pill" id="topApiBtn" onclick="goPage('apiconfig')" title="点击配置豆包、DeepSeek、智谱、千问等国内主流大模型 API">
+            <span class="status-dot" id="topBackendDot"></span>
+            <span id="topBackendText">Python后端检测中</span>
+            <span class="pill-divider">|</span>
+            <strong id="topActiveModelText">DeepSeek (deepseek-chat)</strong>
+            <span class="pill-gear">⚙️ 配置 API</span>
+          </button>
+          <button class="icon-btn" aria-label="帮助" onclick="showToast('支持知识库日常模板备课 + 国内主流大模型 AI 定制生成（豆包/DeepSeek/智谱/千问/Kimi）')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.4 2.4 0 1 1 3.1 2.3c-.9.4-.9 1.2-.9 1.7M12 17h.01"/></svg></button>
+        </div>
+      </header>
+
+      <!-- ==================== 1. 首页（与移动端统一的清新 AI 助教布局） ==================== -->
+      <section id="home" class="page active">
+        <div class="web-home-stage">
+          <!-- 顶部 4 张彩色圆角大图标功能卡 -->
+          <div class="wh-top-cards">
+            <button type="button" class="wh-top-card c-blue" onclick="goPage('lesson')">
+              <div class="wh-icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2V5Z"/><path d="M8 7h6M8 11h6M8 15h4"/></svg>
+              </div>
+              <div class="wh-card-meta">
+                <strong>智能备课</strong>
+                <span>教材库双模式备课</span>
+              </div>
+            </button>
+            <button type="button" class="wh-top-card c-green" onclick="goPage('interaction')">
+              <div class="wh-icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13a4 4 0 0 1-4 4H8l-4 3 1.2-4.2A6.5 6.5 0 0 1 3 11a6.5 6.5 0 0 1 6.5-6.5h5A6.5 6.5 0 0 1 21 11v2Z"/><path d="M8.5 10.5h7M8.5 13.8h4.5"/></svg>
+              </div>
+              <div class="wh-card-meta">
+                <strong>课堂互动</strong>
+                <span>分层提问与小组活动</span>
+              </div>
+            </button>
+            <button type="button" class="wh-top-card c-cyan" onclick="goPage('reflect')">
+              <div class="wh-icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.8 2.2"/><path d="M16.5 4.5 19 2"/></svg>
+              </div>
+              <div class="wh-card-meta">
+                <strong>教学反思</strong>
+                <span>五维量化试讲诊断</span>
+              </div>
+            </button>
+            <button type="button" class="wh-top-card c-coral" onclick="goPage('analysis')">
+              <div class="wh-icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V11M10 19V6M16 19v-7M21 19H3"/><path d="m4 9 6-4 5 5 5-5"/></svg>
+              </div>
+              <div class="wh-card-meta">
+                <strong>学情分析</strong>
+                <span>错因定位与分层讲评</span>
+              </div>
+            </button>
+          </div>
+
+          <!-- 中间核心：纯白大圆角 AI 助教卡片 -->
+          <div class="wh-ai-card">
+            <div class="wh-ai-header">
+              <div class="wh-ai-avatar" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <defs>
+                    <linearGradient id="whBotGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="18" cy="18" r="18" fill="url(#whBotGrad)"/>
+                  <rect x="9" y="11" width="18" height="14" rx="5" fill="#ffffff" fill-opacity="0.96"/>
+                  <circle cx="14.5" cy="17.5" r="2" fill="#0f766e"/>
+                  <circle cx="21.5" cy="17.5" r="2" fill="#0f766e"/>
+                  <path d="M15 21.5c1.1 1 4.9 1 6 0" stroke="#0f766e" stroke-width="1.6" stroke-linecap="round"/>
+                  <circle cx="18" cy="7.5" r="2" fill="#99f6e4"/>
+                </svg>
+              </div>
+              <div class="wh-ai-title-wrap">
+                <h2>我是启教Agent</h2>
+                <p class="wh-ai-intro">你的教学实践助手，陪你备课、磨课、做学情分析</p>
+              </div>
+              <button type="button" class="wh-chat-clear-btn" id="whClearChatBtn" hidden>清空对话</button>
+            </div>
+
+            <!-- 快捷提问气泡区 -->
+            <div class="wh-prompts-row">
+              <div class="wh-quick-prompts" id="whQuickPrompts">
+                <button type="button" class="wh-prompt-bubble" data-prompt="怎么设计一堂小学数学新授课？">怎么设计一堂小学数学新授课？</button>
+                <button type="button" class="wh-prompt-bubble" data-prompt="试讲结束后怎么写教学反思？">试讲结束后怎么写教学反思？</button>
+                <button type="button" class="wh-prompt-bubble" data-prompt="如何做班级学情分析？">如何做班级学情分析？</button>
+              </div>
+              <button type="button" class="wh-refresh-prompts" id="whRefreshPromptsBtn">↻ 换一换</button>
+            </div>
+
+            <!-- 实时 AI 对话消息流 -->
+            <div class="wh-chat-log" id="whChatLog" hidden></div>
+
+            <!-- 图片附件预览条 -->
+            <div class="wh-image-preview" id="whImagePreview" hidden>
+              <img id="whImagePreviewImg" alt="已选图片预览" />
+              <span id="whImagePreviewName">已添加图片</span>
+              <button type="button" id="whRemoveImageBtn" aria-label="移除图片">✕</button>
+            </div>
+
+            <!-- 底部：横向功能小标签 + 悬浮胶囊消息输入框 -->
+            <div class="wh-bottom-dock">
+              <div class="wh-feature-tags">
+                <button type="button" class="wh-ftag" onclick="goPage('lesson')">📝 备课模板</button>
+                <button type="button" class="wh-ftag" onclick="goPage('classroom')">🎭 模拟试讲</button>
+                <button type="button" class="wh-ftag" onclick="goPage('analysis')">📊 学情报告</button>
+                <button type="button" class="wh-ftag" onclick="goPage('reflect')">💬 教学评语</button>
+              </div>
+              <div class="wh-input-bar">
+                <label class="wh-bar-icon-btn" title="上传图片（教案/板书/作业）" aria-label="选择图片">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m21 15-4.5-4.5a1.5 1.5 0 0 0-2.1 0L7 18"/></svg>
+                  <input type="file" id="whImageInput" accept="image/*" hidden />
+                </label>
+                <input type="text" id="whChatInput" class="wh-chat-input" placeholder="发消息或点击上方快捷提问，回车发送..." autocomplete="off" />
+                <button type="button" class="wh-bar-icon-btn wh-voice-send-btn" id="whVoiceOrSendBtn" title="语音输入 / 发送" aria-label="语音输入或发送">
+                  <svg id="whVoiceIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 10.5a2.5 2.5 0 0 1 0 3"/><path d="M12 8.5a5 5 0 0 1 0 7"/><path d="M14.5 6.8a7.5 7.5 0 0 1 0 10.4"/></svg>
+                  <svg id="whSendIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 下方轻量同步区：最近教学实践任务 & 实时统计 -->
+          <div class="wh-lower-head">
+            <span>最近教学实践任务</span>
+            <a href="#" onclick="event.preventDefault();goPage('history')">查看全部历史记录 →</a>
+          </div>
+          <div class="bottom-grid wh-lower-grid">
+            <div class="panel" id="homeRecentTasks">
+              <!-- 由 app.js 根据历史记录动态渲染 -->
+            </div>
+            <div class="panel">
+              <b style="font-size:14px">工作台实时统计</b>
+              <div class="stat-row">
+                <div class="stat"><strong id="statTotalCount">4</strong><span>累计生成方案</span></div>
+                <div class="stat"><strong id="statAiCount">3</strong><span>AI 大模型定制</span></div>
+                <div class="stat"><strong id="statStarCount">2</strong><span>星标精选收藏</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. 智能备课（日常生成模块 + AI 智能生成模块） ==================== -->
+      <section id="lesson" class="page agent-page" data-title="智能备课" data-desc="日常模板生成（基于教材知识库）与 AI 智能生成（基于补充要求个性化定制）双引擎协同。">
+        <div class="workspace-head">
+          <div class="workspace-head-flex">
+            <div>
+              <h1>智能备课 Agent</h1>
+              <p>左上方配置公共教材与课型参数；下方提供<b>「日常生成模块（知识库模板）」</b>与<b>「AI 智能生成模块（基于补充要求定制）」</b>双模式。</p>
+            </div>
+            <div class="mode-switch-pills" role="tablist" aria-label="备课生成模块切换">
+              <button type="button" class="mode-pill active" data-lesson-tab="both" onclick="switchLessonModeView('both')">🔀 双模块同屏对比</button>
+              <button type="button" class="mode-pill" data-lesson-tab="daily" onclick="switchLessonModeView('daily')">📘 仅看日常生成模块</button>
+              <button type="button" class="mode-pill" data-lesson-tab="ai" onclick="switchLessonModeView('ai')">✨ 仅看 AI 智能生成模块</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-grid">
+          <div class="left-stack">
+            <!-- 公共卡片：教材知识库匹配与课型/课时基础设置 -->
+            <div class="form-card">
+              <div class="card-badge-head">
+                <h3>① 公共教材与课型基础设置</h3>
+                <div style="display:flex;gap:6px;align-items:center">
+                  <span class="tag" id="lessonStageBadge">2025—2026 小学主流教材库</span>
+                  <button type="button" class="small-btn" onclick="goPage('textbook')" title="上传 PDF/ZIP 新教材或直接修改更新知识库">📥 导入/编辑教材库</button>
+                </div>
+              </div>
+              <div class="stage-switcher-bar" id="lessonStagePills" role="tablist" aria-label="备课学段切换">
+                <button type="button" class="stage-pill active" data-stage="小学" onclick="switchLessonStage('小学')">🎒 小学（1—6年级）</button>
+                <button type="button" class="stage-pill" data-stage="初中" onclick="switchLessonStage('初中')">📘 初中（七—九年级）</button>
+                <button type="button" class="stage-pill" data-stage="高中" onclick="switchLessonStage('高中')">🎓 高中（高一—高三）</button>
+              </div>
+              <div class="k12-search-wrap" id="k12SearchWrap">
+                <input id="k12QuickSearchInput" type="search" placeholder="🔍 倒排索引跨版本快搜：输入课题/版本/学科（如：勾股定理、人教A版、牛顿第一定律、赤壁赋）..." oninput="onK12QuickSearch(this.value)" autocomplete="off" />
+                <div class="k12-search-dropdown" id="k12SearchDropdown" hidden></div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="lessonSubject">学科</label>
+                  <select id="lessonSubject">
+                    <option value="语文">语文</option>
+                    <option value="数学" selected>数学</option>
+                    <option value="英语">英语</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="lessonGrade" id="lessonGradeLabel">年级（小学）</label>
+                  <select id="lessonGrade"><option selected>五年级</option></select>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="textbookVersion">教材版本</label>
+                  <select id="textbookVersion"></select>
+                </div>
+                <div class="field">
+                  <label for="textbookVolume">册次</label>
+                  <select id="textbookVolume">
+                    <option value="上册">上册</option>
+                    <option value="下册">下册</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="coverPreview" class="cover-preview" hidden>
+                <img id="coverImage" alt="教材封面预览">
+                <div class="cover-info">
+                  <strong>已匹配教材封面与版本信息</strong>
+                  <div class="cover-detail"><span>学科</span><b id="coverSubject"></b></div>
+                  <div class="cover-detail"><span>年级</span><b id="coverGrade"></b></div>
+                  <div class="cover-detail"><span>版本</span><b id="coverVersion"></b></div>
+                  <div class="cover-detail"><span>册次</span><b id="coverVolume"></b></div>
+                  <div class="cover-detail"><span>学年</span><b id="coverYear"></b></div>
+                  <div class="cover-detail"><span>出版社</span><b id="coverPublisher"></b></div>
+                  <a id="coverSource" target="_blank" rel="noopener noreferrer">查看封面来源</a>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="textbookUnit">教材单元</label>
+                <select id="textbookUnit"></select>
+              </div>
+              <div class="field">
+                <label for="lessonTopic">课题 / 教材活动</label>
+                <select id="lessonTopic"></select>
+              </div>
+              <div id="curriculumNote" class="tip-card" role="status"></div>
+
+              <div class="field-row" style="margin-top:12px">
+                <div class="field">
+                  <label for="lessonType">课型（涵盖7类全学段主流课型）</label>
+                  <select id="lessonType">
+                    <option value="新授课">新授课（新知探究与建构）</option>
+                    <option value="复习课">复习课（单元梳理与查漏补缺）</option>
+                    <option value="活动课">活动课（综合实践与合作探究）</option>
+                    <option value="讲评课">讲评课（练习诊断与变式补偿）</option>
+                    <option value="阅读鉴赏课">阅读鉴赏课（群文/拓展深度品读）</option>
+                    <option value="微格试讲课">微格试讲课（师范生/教招高密度试讲）</option>
+                    <option value="跨学科主题课">跨学科主题课（2022新课标跨学科学习）</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="lessonMinutes">课时长度（适配全场景时长）</label>
+                  <select id="lessonMinutes">
+                    <option value="40" selected>40 分钟（小学标准课时）</option>
+                    <option value="45">45 分钟（常规拓展课时）</option>
+                    <option value="35">35 分钟（一二年级低段紧凑课时）</option>
+                    <option value="15">15 分钟（微格教学 / 片段试讲）</option>
+                    <option value="20">20 分钟（说课 / 教招面试试讲）</option>
+                    <option value="80">80 分钟（大单元连堂 / 项目长课时）</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- 模块一：日常生成模块（基于知识库与多维详案模板，不含补充要求） -->
+            <div class="form-card module-card daily-module-card" id="dailyModuleCard">
+              <div class="module-header">
+                <div>
+                  <span class="module-badge daily">模块 A · 日常生成模块</span>
+                  <h3>基于教材知识库与多维模板生成</h3>
+                </div>
+              </div>
+              <p class="module-desc">
+                严格依据本机教材知识库、2022版课标及上方所选<b>课型</b>与<b>课时长度</b>生成详案。
+                <span class="module-highlight">注：日常生成遵循标准教材模板，不考虑个性化补充要求。</span>
+              </p>
+              <div class="field">
+                <label for="templateStyle">日常模板教学风格（多样化详案变体）</label>
+                <select id="templateStyle">
+                  <option value="inquiry" selected>🧭 情境探究式（真实情境导入 + 问题链导学 + 合作建构）</option>
+                  <option value="task">🎯 任务驱动式（核心大任务统领 + 子任务进阶 + 成果展评）</option>
+                  <option value="critical">🧠 深度思辨式（认知冲突唤醒 + 正反例辨析 + 变式迁移）</option>
+                  <option value="game">🎮 游戏闯关式（趣味闯关情境 + 积分激励 + 动手操作体验）</option>
+                </select>
+              </div>
+              <div class="template-features-bar">
+                <span>✔ 四维核心素养目标</span>
+                <span>✔ 课型×时长专属流程</span>
+                <span>✔ 教师示范话术与设计意图</span>
+                <span>✔ 盒式板书与量规评价</span>
+              </div>
+              <button class="primary-btn generate-btn" data-kind="lesson_daily">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M8 7h6M8 11h8"/></svg>
+                日常标准生成（基于知识库与多维模板）
+              </button>
+            </div>
+
+            <!-- 模块二：AI 智能生成模块（基于用户的补充要求个性化定制，重新设计补充要求 UI 位置） -->
+            <div class="form-card module-card ai-module-card" id="aiModuleCard">
+              <div class="module-header">
+                <div>
+                  <span class="module-badge ai">模块 B · AI 智能生成模块</span>
+                  <h3>基于补充要求与大模型个性化定制</h3>
+                </div>
+                <button type="button" class="small-btn" onclick="goPage('apiconfig')">⚙️ API 设置</button>
+              </div>
+              <p class="module-desc">
+                在教材知识库基准之上，通过 Python 后端调用<b>豆包、DeepSeek、智谱、通义千问</b>等国内大模型，深度融合您的<b>个性化补充要求</b>量身定制教案。
+              </p>
+
+              <!-- 重新设计位置的补充要求 UI 专区 -->
+              <div class="extra-req-box">
+                <div class="extra-req-header">
+                  <label for="lessonExtra">✨ 个性化补充要求（AI 智能生成专属控制区）</label>
+                  <span class="extra-req-tip">仅对 AI 智能生成生效</span>
+                </div>
+                <div class="quick-tags-label">点击快捷标签可组合注入定制维度：</div>
+                <div class="quick-tags" id="lessonAiTags">
+                  <button type="button" class="chip-tag active" data-tag="公开课亮点与高吸睛导入">🏆 公开课高规格亮点</button>
+                  <button type="button" class="chip-tag" data-tag="融合希沃白板/AI数字化互动">🖥️ 数字化/希沃互动</button>
+                  <button type="button" class="chip-tag active" data-tag="学困生转化与ABC分层练习支架">🌱 分层教学与后进生支架</button>
+                  <button type="button" class="chip-tag" data-tag="课堂情境剧/游戏化角色扮演">🎭 情境剧/游戏化闯关</button>
+                  <button type="button" class="chip-tag" data-tag="跨学科融合（科学/美育/劳育）">🎨 跨学科STEAM融合</button>
+                  <button type="button" class="chip-tag" data-tag="详尽教师逐字过渡语与三级追问话术">🗣️ 详细逐字稿与追问链</button>
+                </div>
+                <textarea id="lessonExtra" placeholder="请在此输入您的个性化备课补充要求：例如特殊的导入创意、班级学情特殊照顾、公开课比赛亮点、指定教具操作或跨学科融合点...">增加贴近小学生生活的情境导入，设计富有层次的课堂互动与追问链，并提供针对不同水平学生的ABC分层练习。</textarea>
+                <div class="extra-presets">
+                  <span>快速填入范例：</span>
+                  <button type="button" class="text-link-btn" onclick="fillExtraPreset('openclass')">公开课竞赛详案</button>
+                  <button type="button" class="text-link-btn" onclick="fillExtraPreset('layered')">后进生转化分层</button>
+                  <button type="button" class="text-link-btn" onclick="fillExtraPreset('micro')">15分钟无生试讲逐字稿</button>
+                  <button type="button" class="text-link-btn" onclick="fillExtraPreset('clear')">清空</button>
+                </div>
+              </div>
+
+              <!-- 模型与思考等级快捷选择栏 -->
+              <div class="inline-model-bar inline-model-bar-3">
+                <div class="field" style="margin-bottom:0">
+                  <label for="lessonAiProvider">调用国内大模型</label>
+                  <select id="lessonAiProvider" class="provider-sync-select"></select>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label for="lessonAiThinking">🧠 思考等级</label>
+                  <select id="lessonAiThinking" class="thinking-sync-select">
+                    <option value="none">⚡ 关闭思考（极速）</option>
+                    <option value="low">💡 低 · 轻度思考</option>
+                    <option value="high" selected>🧠 高 · 深度思考（推荐）</option>
+                    <option value="max">🔥 极限 · 深度教研</option>
+                  </select>
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label for="lessonAiStream">输出模式</label>
+                  <select id="lessonAiStream" class="stream-sync-select">
+                    <option value="stream" selected>🌊 实时流式输出</option>
+                    <option value="normal">⚡ 完整一次性返回</option>
+                  </select>
+                </div>
+              </div>
+
+              <button class="primary-btn ai-generate-btn generate-btn" data-kind="lesson_ai" style="margin-top:14px">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 1.4 4.1L17.5 8.5l-4.1 1.4L12 14l-1.4-4.1-4.1-1.4 4.1-1.4L12 3ZM19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8L19 14Z"/></svg>
+                AI 智能定制生成（融合补充要求与大模型）
+              </button>
+            </div>
+          </div>
+
+          <!-- 右侧生成结果区 -->
+          <div class="result-card">
+            <div class="result-top">
+              <div>
+                <h3 id="lessonResultTitle">生成结果预览与在线编辑</h3>
+                <span class="result-meta-badge" id="lessonResultBadge">等待生成</span>
+              </div>
+              <div class="result-actions">
+                <button class="small-btn closed-loop-btn" onclick="sendCurrentLessonToClassroom()" title="将当前教案直接导入模拟课堂开始试讲">🎭 送入模拟课堂试讲</button>
+                <button class="small-btn save-edit-btn" data-target="lesson" title="将当前在线修改的内容保存到历史记录">💾 保存修改</button>
+                <button class="small-btn copy-btn">📋 复制全文</button>
+                <button class="small-btn export-btn">📄 导出 Word</button>
+              </div>
+            </div>
+            <div class="empty-result">
+              <div>
+                <div class="empty-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M8 9h7M8 13h7M8 17h4"/></svg></div>
+                <h4>等待生成 K12 教学设计</h4>
+                <p>左侧可使用<b>「日常生成模块（知识库与多维模板）」</b>极速生成标准详案，<br>或使用<b>「AI 智能生成模块」</b>结合您的<b>补充要求</b>调用大模型深度定制。</p>
+              </div>
+            </div>
+            <div class="generated" id="lessonGenerated" contenteditable="false"></div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ==================== 2B. 模拟课堂（师范生多性格 AI 学生试讲实训室） ==================== -->
+      <section id="classroom" class="page agent-page" data-title="模拟课堂" data-desc="导入写好的教案，面对积极抢答、基础薄弱、好奇追问、调皮走神等不同性格的 AI 小学生开展试讲实战。">
+        <div class="workspace-head">
+          <div class="workspace-head-flex">
+            <div>
+              <h1>模拟课堂 Agent <span class="head-ai-tag">🎓 小初高三学段试讲实战室</span></h1>
+              <p id="classroomStageSubtitle">支持小学、初中、高中三套独立认知学生画像与课堂氛围，实时追踪学生专注度、理解度与课堂活力指数。</p>
+            </div>
+            <div class="result-actions">
+              <button type="button" class="small-btn" id="classroomStageDemoBtn" onclick="loadCurrentStageDemoClassroom()">📘 载入小学示范课：富饶的西沙群岛</button>
+              <button type="button" class="small-btn danger-btn" onclick="resetClassroomSession()">🔄 重置课堂对话</button>
+            </div>
+          </div>
+          <div class="stage-switcher-bar classroom-stage-bar" id="classroomStagePills" role="tablist" aria-label="模拟课堂学段版本切换">
+            <button type="button" class="stage-pill active" data-stage="小学" onclick="switchClassroomStage('小学')">🎒 小学模拟课堂（具象趣味）</button>
+            <button type="button" class="stage-pill" data-stage="初中" onclick="switchClassroomStage('初中')">📘 初中模拟课堂（逻辑探究）</button>
+            <button type="button" class="stage-pill" data-stage="高中" onclick="switchClassroomStage('高中')">🎓 高中模拟课堂（思辨严谨）</button>
+            <div class="classroom-hud-group">
+              <span class="result-meta-badge classroom-hud-pill" id="classroomEngagementPill">🔥 课堂活力指数：<b>78</b>/100</span>
+              <span class="result-meta-badge classroom-hud-pill intent-pill" id="classroomIntentPill" hidden>🎯 识别策略：待命</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="classroom-layout">
+          <!-- 左侧：导入并查看写好的教案 + 学生阵容管理 -->
+          <div class="form-card classroom-left-card">
+            <div class="card-badge-head">
+              <h3>① 导入与对照备课教案</h3>
+              <span class="tag" id="classroomLessonTag">已加载教案</span>
+            </div>
+
+            <div class="field">
+              <label for="classroomLessonSelect">选择已写好的教案（与智能备课/历史记录实时共享）</label>
+              <select id="classroomLessonSelect" onchange="onClassroomLessonSelectChange()">
+                <option value="demo_xisha" selected>📘 示范教案：三年级语文《富饶的西沙群岛》</option>
+              </select>
+            </div>
+
+            <!-- 新增：教案环节进度同步计时器 -->
+            <div class="stage-timer-panel" id="stageTimerPanel">
+              <div class="stage-timer-top">
+                <div>
+                  <strong>⏱️ 教案环节进度同步计时器</strong>
+                  <small id="stageTimerTotalLabel">总用时 00:00 / 预设 15:00</small>
+                </div>
+                <div class="stage-timer-controls">
+                  <button type="button" class="small-btn timer-ctrl-btn" id="stageTimerPlayBtn" onclick="toggleStageTimer()">▶️ 开始计时</button>
+                  <button type="button" class="small-btn" onclick="advanceNextLessonStage()" title="推进到下一个教学环节">⏭️ 下一环节</button>
+                  <button type="button" class="small-btn" onclick="resetStageTimer()" title="清零重置计时器">🔄</button>
+                </div>
+              </div>
+              <div class="stage-progress-list" id="stageProgressList">
+                <!-- 由 app.js 根据当前导入教案动态渲染各环节进度条与耗时对比 -->
+              </div>
+            </div>
+
+            <div class="classroom-lesson-viewer" id="classroomLessonViewer">
+              <!-- 由 app.js 动态渲染当前导入教案的核心环节与提示 -->
+            </div>
+
+            <div class="card-badge-head" style="margin-top:14px;margin-bottom:6px">
+              <div class="generated-title" style="margin:0">② AI 学生阵容（点击上下场，点 ✏️ 自定义）</div>
+              <button type="button" class="text-link-btn" onclick="resetCustomStudentsToDefault()">恢复默认</button>
+            </div>
+            <div class="persona-toggle-list" id="personaToggleList">
+              <!-- 由 app.js 动态渲染 6 位不同性格小学生开关 -->
+            </div>
+          </div>
+
+          <!-- 右侧主体：上方4个卡通AI学生头像 + 中间群聊课堂 + 下方麦克风/键盘输入与结束试讲 -->
+          <div class="result-card classroom-main-card">
+            <!-- 中间上方：AI 小学生卡通头像席（点击头像可直接点名提问） -->
+            <div class="student-stage-header">
+              <div class="stage-header-left">
+                <span>👥 <b>AI 学生座位席</b><small style="color:var(--muted);margin-left:6px">（点击头像点名提问，点击 ✏️ 自定义姓名/性格/头像）</small></span>
+              </div>
+              <div class="stage-header-actions">
+                <span class="result-meta-badge stage-live-pill" id="classroomCurrentStagePill" onclick="advanceNextLessonStage()" title="点击切换至下一教学环节">📍 当前环节：导入新课 (00:00)</span>
+                <span class="result-meta-badge" id="classroomTurnCounter">已试讲 1 轮</span>
+                <button type="button" class="small-btn" onclick="openTeacherProfileModal()">👩‍🏫 编辑我的教师形象</button>
+                <button type="button" class="small-btn" onclick="openStudentEditorModal()">➕ 新增/管理学生</button>
+                <button type="button" class="small-btn toggle-seat-btn" id="toggleSeatRowBtn" onclick="toggleStudentSeatRow()">🔼 收起座位席</button>
+              </div>
+            </div>
+            <!-- 收起座位席后显示的紧凑型一行快捷点名条（不挡视野） -->
+            <div class="compact-seat-bar" id="compactSeatBar" hidden></div>
+            <div class="student-avatars-row" id="studentAvatarsRow">
+              <!-- 由 app.js 动态渲染卡通 SVG 头像、性格标签、实时状态、点名与编辑按钮 -->
+            </div>
+
+            <!-- 中间主体：课堂群聊对话流 -->
+            <div class="classroom-chat-stream" id="classroomChatStream">
+              <!-- 由 app.js 动态渲染师生群聊气泡 -->
+            </div>
+
+            <!-- 督导实时临场提示条 -->
+            <div class="classroom-coach-bar" id="classroomCoachBar">
+              <b>💡 实训督导提示：</b>你正在讲《富饶的西沙群岛》“五光十色的海水”，请同时应对学生B的词义困惑、学生C的课外追问，或点名提醒走神的学生D！
+            </div>
+
+            <!-- 下方：快捷试讲动作 + 麦克风语音转文字 + 可修改文本框 + 结束试讲 -->
+            <div class="classroom-input-dock">
+              <div class="classroom-quick-Chips" id="classroomQuickChips">
+                <span>快捷试讲演练：</span>
+                <button type="button" class="text-link-btn" onclick="fillClassroomSpeech('xisha_start')">📢 讲到“五光十色的海水”</button>
+                <button type="button" class="text-link-btn" onclick="fillClassroomSpeech('explain_b')">💡 用举例法给朵朵解释“五光十色”</button>
+                <button type="button" class="text-link-btn" onclick="fillClassroomSpeech('answer_c')">🌊 回应思远“为什么别处海不同色”</button>
+                <button type="button" class="text-link-btn" onclick="callOnStudent('D')">👋 点名提问走神的王小虎</button>
+              </div>
+
+              <div class="classroom-input-row">
+                <button type="button" class="mic-btn" id="classroomMicBtn" onclick="toggleClassroomMic()" title="点击开始麦克风语音实时转文字（转写结果进入右侧输入框，可键盘修改后再发送）">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg>
+                  <span id="classroomMicText">🎙️ 语音输入</span>
+                </button>
+                <textarea id="classroomInput" placeholder="点击左侧「🎙️ 语音输入」实时说话转文字（支持键盘随时修改错字），或直接打字输入你的试讲台词..."></textarea>
+              </div>
+
+              <div class="classroom-bottom-actions">
+                <span class="mic-hint" id="classroomMicHint">💬 提示：语音识别文字会先填入输入框，核对修改无误后点击「发送授课话术」。</span>
+                <div class="classroom-btn-group">
+                  <button type="button" class="primary-btn" id="classroomSendBtn" onclick="sendClassroomTeacherTurn()" style="width:auto;padding:10px 18px">
+                    📨 发送授课话术（触发学生反应）
+                  </button>
+                  <button type="button" class="primary-btn ai-generate-btn" onclick="finishClassroomAndReflect()" style="width:auto;padding:10px 18px">
+                    🛑 结束试讲 ➔ 送入教学反思诊断
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. 课堂互动（基于 AI 大模型调用） ==================== -->
+      <section id="interaction" class="page agent-page" data-title="课堂互动" data-desc="调用国内主流大模型，让小学课堂从单向讲授变成有层次、有参与感的学习体验。">
+        <div class="workspace-head">
+          <h1>课堂互动 Agent <span class="head-ai-tag">🤖 基于 AI 大模型调用</span></h1>
+          <p>结合小学生注意力规律与班级特点，通过 Python 后端调用大模型生成问题链、小组探究、游戏活动与当堂快检方案。</p>
+        </div>
+        <div class="work-grid">
+          <div class="form-card">
+            <div class="card-badge-head">
+              <h3>互动场景设置</h3>
+              <button type="button" class="small-btn" onclick="goPage('apiconfig')">⚙️ 切换模型/密钥</button>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="interStage">小学学段与年级</label>
+                <select id="interStage">
+                  <option value="小学低段（一、二年级）">小学低段（一、二年级）</option>
+                  <option value="小学中段（三、四年级）" selected>小学中段（三、四年级）</option>
+                  <option value="小学高段（五、六年级）">小学高段（五、六年级）</option>
+                  <option value="初中（七—九年级）">初中（七—九年级）</option>
+                  <option value="高中（高一—高三）">高中（高一—高三）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="interSubject">学科</label>
+                <select id="interSubject">
+                  <option value="数学" selected>数学</option>
+                  <option value="语文">语文</option>
+                  <option value="英语">英语</option>
+                  <option value="物理">物理</option>
+                  <option value="化学">化学</option>
+                  <option value="生物">生物/生物学</option>
+                  <option value="科学">科学</option>
+                  <option value="道德与法治">道德与法治/思想政治</option>
+                  <option value="历史">历史</option>
+                  <option value="地理">地理</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="interLessonType">课型</label>
+                <select id="interLessonType">
+                  <option value="新授课">新授课</option>
+                  <option value="复习课">复习课</option>
+                  <option value="活动课">活动课</option>
+                  <option value="讲评课">讲评课</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="interDuration">互动预计时长</label>
+                <select id="interDuration">
+                  <option value="15分钟核心互动模块" selected>15 分钟（核心互动模块）</option>
+                  <option value="5分钟破冰导入互动">5 分钟（破冰导入互动）</option>
+                  <option value="10分钟小组合作探究">10 分钟（小组合作探究）</option>
+                  <option value="40分钟全课互动贯穿">40 分钟（全课互动贯穿）</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="interTopic">教学主题 / 课题名称</label>
+              <input id="interTopic" value="分数的初步认识（认识几分之一）" placeholder="输入具体小学课题，或点击下方按钮从智能备课同步" />
+              <div class="extra-presets" style="margin-top:6px">
+                <span>快捷填充：</span>
+                <button type="button" class="text-link-btn" onclick="syncTopicFromLesson('interTopic')">🔗 同步当前备课课题</button>
+                <button type="button" class="text-link-btn" onclick="fillInterPreset('yuwen')">三年级语文《大自然的声音》</button>
+                <button type="button" class="text-link-btn" onclick="fillInterPreset('english')">四年级英语《Shopping》</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="interForm">希望生成的互动形式</label>
+              <select id="interForm">
+                <option value="综合互动方案（破冰+探究+问题链+快检）" selected>综合互动方案（破冰 + 小组探究 + 问题链 + 当堂快检）</option>
+                <option value="四级进阶问题链与追问话术">四级进阶问题链（事实—理解—迁移—批判）与追问话术</option>
+                <option value="四人小组结构化合作探究工坊">四人小组结构化合作探究工坊（含角色卡与防跑题支架）</option>
+                <option value="课堂教育游戏与闯关竞赛活动">课堂教育游戏与闯关竞赛活动（含规则与控场口令）</option>
+                <option value="当堂即时测验与互动诊断反馈">当堂即时测验（Exit Ticket）与手势互动诊断</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="interTraits">班级学情特点与互动痛点</label>
+              <textarea id="interTraits">学生思维活跃、动手意愿强，但四人小组合作讨论时容易偏离主题或由个别优生包办，后排部分学生容易走神。</textarea>
+            </div>
+            <div class="inline-model-bar inline-model-bar-3" style="margin-bottom:14px">
+              <div class="field" style="margin-bottom:0">
+                <label>调用国内大模型</label>
+                <select class="provider-sync-select"></select>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label>🧠 思考等级</label>
+                <select class="thinking-sync-select">
+                  <option value="none">⚡ 关闭思考（极速）</option>
+                  <option value="low">💡 低 · 轻度思考</option>
+                  <option value="high" selected>🧠 高 · 深度思考（推荐）</option>
+                  <option value="max">🔥 极限 · 深度教研</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label>输出模式</label>
+                <select class="stream-sync-select">
+                  <option value="stream" selected>🌊 实时流式输出</option>
+                  <option value="normal">⚡ 完整一次性返回</option>
+                </select>
+              </div>
+            </div>
+            <button class="primary-btn ai-generate-btn generate-btn" data-kind="interaction">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 14a4 4 0 0 1-4 4H8l-5 3 1.7-5A7 7 0 0 1 3 11a7 7 0 0 1 7-7h4a7 7 0 0 1 7 7v3Z"/></svg>
+              AI 生成课堂互动方案
+            </button>
+          </div>
+
+          <div class="result-card">
+            <div class="result-top">
+              <div>
+                <h3>互动方案生成结果</h3>
+                <span class="result-meta-badge" id="interactionResultBadge">AI 大模型驱动</span>
+              </div>
+              <div class="result-actions">
+                <button class="small-btn save-edit-btn" data-target="interaction">💾 保存修改</button>
+                <button class="small-btn copy-btn">📋 复制</button>
+                <button class="small-btn export-btn">📄 导出 Word</button>
+              </div>
+            </div>
+            <div class="empty-result">
+              <div>
+                <div class="empty-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 5h16v12H8l-4 3V5Z"/></svg></div>
+                <h4>等待 AI 生成课堂互动方案</h4>
+                <p>将调用所选国内大模型，为您生成含操作步骤、教师逐字话术、<br>四级问题链与防走神控场口令的互动方案。</p>
+              </div>
+            </div>
+            <div class="generated" id="interactionGenerated"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. 教学反思（三选一输入源 + 五维诊断 + PDF导出 + 备课闭环迭代） ==================== -->
+      <section id="reflect" class="page agent-page" data-title="教学反思" data-desc="支持试讲转录文本、音频语音转写、教师评语/自评笔记三选一输入，输出五维量化诊断报告并一键回到备课页修改教案。">
+        <div class="workspace-head">
+          <h1>教学反思 Agent <span class="head-ai-tag">🤖 五维诊断 · 闭环迭代</span></h1>
+          <p>支持<b>试讲转录文本 / 试讲音频转写 / 评语与反思笔记</b>三选一输入；从<b>目标达成度、环节衔接、提问有效性、时间分配、教态语言</b>五维诊断，支持导出 PDF 并一键带回备课页修改原教案。</p>
+        </div>
+        <div class="work-grid">
+          <div class="form-card">
+            <div class="card-badge-head">
+              <h3>课堂反思输入设置</h3>
+              <button type="button" class="small-btn" onclick="goPage('apiconfig')">⚙️ 模型/ASR 配置</button>
+            </div>
+
+            <!-- 关联原备课教案（闭环迭代入口） -->
+            <div class="field">
+              <label for="reflectLinkedLesson">🔗 关联原备课教案（用于看完报告后直接修改原教案）</label>
+              <select id="reflectLinkedLesson" onchange="onReflectLinkedLessonChange()">
+                <option value="">不关联（独立生成教学反思报告）</option>
+              </select>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="reflectSubject">学科</label>
+                <select id="reflectSubject">
+                  <option value="英语" selected>英语</option>
+                  <option value="语文">语文</option>
+                  <option value="数学">数学</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="reflectGrade">小学年级</label>
+                <select id="reflectGrade">
+                  <option value="一年级">一年级</option>
+                  <option value="二年级">二年级</option>
+                  <option value="三年级">三年级</option>
+                  <option value="四年级" selected>四年级</option>
+                  <option value="五年级">五年级</option>
+                  <option value="六年级">六年级</option>
+                  <option value="七年级">七年级（初一）</option>
+                  <option value="八年级">八年级（初二）</option>
+                  <option value="九年级">九年级（初三）</option>
+                  <option value="高一">高一（必修）</option>
+                  <option value="高二">高二（选择性必修）</option>
+                  <option value="高三">高三（高考复习）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="reflectCourse">课程 / 课题名称</label>
+              <input id="reflectCourse" value="四年级英语上册 Unit 3 My friends (Part A Let's talk)" />
+              <div class="extra-presets" style="margin-top:6px">
+                <span>典型反思案例：</span>
+                <button type="button" class="text-link-btn" onclick="fillReflectPreset('english')">英语试讲反思</button>
+                <button type="button" class="text-link-btn" onclick="fillReflectPreset('math')">数学算理反思</button>
+                <button type="button" class="text-link-btn" onclick="fillReflectPreset('yuwen')">语文评语反思</button>
+              </div>
+            </div>
+
+            <!-- 输入源三选一 Tab -->
+            <div class="field">
+              <label>输入源三选一</label>
+              <div class="source-tabs" role="tablist" aria-label="教学反思输入源">
+                <button type="button" class="source-tab active" data-reflect-src="transcript" onclick="switchReflectSource('transcript')">📝 1. 试讲转录文本</button>
+                <button type="button" class="source-tab" data-reflect-src="audio" onclick="switchReflectSource('audio')">🎙️ 2. 上传音频/视频</button>
+                <button type="button" class="source-tab" data-reflect-src="notes" onclick="switchReflectSource('notes')">🗒️ 3. 评语/反思笔记</button>
+              </div>
+            </div>
+
+            <!-- 输入源 2 专属：音频上传转写 / 视频演示占位 -->
+            <div id="reflectMediaBox" class="media-dropzone" hidden>
+              <div class="media-drop-top">
+                <div>
+                  <strong>上传试讲录音（支持语音转文字）</strong>
+                  <p>MVP 支持 <code>.mp3 / .wav / .m4a / .ogg</code> 音频调用接口转写；视频文件（<code>.mp4 / .mov</code>）因转码压力提供演示占位。</p>
+                </div>
+                <label class="small-btn media-upload-label">
+                  📂 选择音频/视频文件
+                  <input type="file" id="reflectMediaInput" accept="audio/*,video/*,.mp3,.wav,.m4a,.mp4,.mov" hidden onchange="handleReflectMediaFile(this)" />
+                </label>
+              </div>
+              <div class="extra-presets" style="margin-top:8px">
+                <span>无录音文件也可体验：</span>
+                <button type="button" class="text-link-btn" onclick="loadDemoAsrTranscript('audio')">🎙️ 模拟音频转写</button>
+                <button type="button" class="text-link-btn" onclick="loadDemoAsrTranscript('video')">🎬 模拟视频占位</button>
+              </div>
+              <div id="reflectAsrStatus" class="asr-status-bar" hidden></div>
+            </div>
+
+            <!-- 输入源 3 专属：评语 vs 自评笔记细分 -->
+            <div id="reflectNotesSub" class="field" hidden>
+              <label for="reflectNotesKind">笔记 / 评语来源类型</label>
+              <select id="reflectNotesKind">
+                <option value="指导教师听课评语">指导教师 / 教研员听课评语</option>
+                <option value="教师手写自我反思笔记" selected>教师手写自我反思笔记</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="reflectFocus">重点诊断维度</label>
+              <select id="reflectFocus">
+                <option value="全维度五维综合诊断" selected>全维度五维综合诊断（目标/衔接/提问/时间/教态）</option>
+                <option value="时间分配与环节衔接优化">时间分配与环节衔接优化</option>
+                <option value="提问有效性与追问理答重构">提问有效性与追问理答重构</option>
+                <option value="教态语言与课堂指令精准度">教态语言与课堂指令精准度</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="reflectContent" id="reflectContentLabel">粘贴试讲转录文本（支持核对与编辑）</label>
+              <textarea id="reflectContent" style="min-height:140px">00:00-08:00 导入猜谜游戏偏长，学生回答问题后教师没有继续追问。学习 He/She is... 和 He/She has... 句型时，不少学生把“He has glasses”说成“He is glasses”。小组活动完成较快，但过渡到展示环节较生硬，成果展示时间不足只请了2组，最后的课堂总结略显仓促。</textarea>
+            </div>
+
+            <div class="inline-model-bar inline-model-bar-3" style="margin-bottom:14px">
+              <div class="field" style="margin-bottom:0">
+                <label>调用国内大模型</label>
+                <select class="provider-sync-select"></select>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label>🧠 思考等级</label>
+                <select class="thinking-sync-select">
+                  <option value="none">⚡ 关闭思考（极速）</option>
+                  <option value="low">💡 低 · 轻度思考</option>
+                  <option value="high" selected>🧠 高 · 深度思考（推荐）</option>
+                  <option value="max">🔥 极限 · 深度教研</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label>输出模式</label>
+                <select class="stream-sync-select">
+                  <option value="stream" selected>🌊 实时流式输出</option>
+                  <option value="normal">⚡ 完整一次性返回</option>
+                </select>
+              </div>
+            </div>
+            <button class="primary-btn ai-generate-btn generate-btn" data-kind="reflect">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2M15 3h6v6"/></svg>
+              AI 生成五维教学反思诊断报告
+            </button>
+          </div>
+
+          <div class="result-card" id="reflectResultCard">
+            <div class="result-top">
+              <div>
+                <h3>五维教学反思诊断报告</h3>
+                <span class="result-meta-badge" id="reflectResultBadge">AI 大模型驱动</span>
+              </div>
+              <div class="result-actions">
+                <button class="small-btn save-edit-btn" data-target="reflect">💾 保存</button>
+                <button class="small-btn copy-btn">📋 复制</button>
+                <button class="small-btn" onclick="exportPdf(this)">📑 导出 PDF</button>
+                <button class="small-btn export-btn">📄 导出 Word</button>
+              </div>
+            </div>
+
+            <!-- 闭环迭代快捷条 -->
+            <div id="reflectClosedLoopBar" class="closed-loop-bar" hidden>
+              <div>
+                <strong>🔁 教研闭环迭代：</strong>
+                <span>已提炼可落地改进方案，可立即带着建议回到备课页修改原教案。</span>
+              </div>
+              <button type="button" class="small-btn closed-loop-btn" onclick="backToLessonWithReflection()">🔄 回到备课页修改原教案</button>
+            </div>
+
+            <div class="empty-result">
+              <div>
+                <div class="empty-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+                <h4>等待 AI 生成结构化教学反思报告</h4>
+                <p>将围绕<b>目标达成度、环节衔接、提问有效性、时间分配、教态语言</b>五维评分，<br>精准定位试讲问题并输出可落地修改方案，支持导出 PDF 与回到备课页闭环迭代。</p>
+              </div>
+            </div>
+            <div class="generated" id="reflectGenerated"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. 学情分析（基于 AI 大模型调用） ==================== -->
+      <section id="analysis" class="page agent-page" data-title="学情分析" data-desc="调用国内主流大模型，精准识别班级知识薄弱点与思维错因，为下一轮教学调整提供数据依据。">
+        <div class="workspace-head">
+          <h1>学情分析 Agent <span class="head-ai-tag">🤖 基于 AI 大模型调用</span></h1>
+          <p>输入班级测验概况、得分率与典型错题表现，调用大模型生成班级学情画像、薄弱点归因、20分钟靶向讲评微课与 ABC 分层练习。</p>
+        </div>
+        <div class="work-grid">
+          <div class="form-card">
+            <div class="card-badge-head">
+              <h3>学情诊断任务设置</h3>
+              <button type="button" class="small-btn" onclick="goPage('apiconfig')">⚙️ 切换模型/密钥</button>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="anaSubject">学科</label>
+                <select id="anaSubject">
+                  <option value="数学" selected>数学</option>
+                  <option value="语文">语文</option>
+                  <option value="英语">英语</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="anaClass">小学班级</label>
+                <select id="anaClass">
+                  <option value="五年级 2 班" selected>五年级 2 班</option>
+                  <option value="五年级 1 班">五年级 1 班</option>
+                  <option value="三年级 3 班">三年级 3 班</option>
+                  <option value="四年级 1 班">四年级 1 班</option>
+                  <option value="六年级 4 班">六年级 4 班</option>
+                  <option value="二年级 2 班">二年级 2 班</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="anaTopic">测验 / 作业主题</label>
+                <input id="anaTopic" value="五年级上册《小数乘除法》单元测验" />
+              </div>
+              <div class="field">
+                <label for="anaExamType">测评类型</label>
+                <select id="anaExamType">
+                  <option value="单元形成性测验" selected>单元形成性测验</option>
+                  <option value="期中/期末阶段性调研">期中/期末阶段性调研</option>
+                  <option value="随堂小测与课后作业统计">随堂小测与课后作业统计</option>
+                </select>
+              </div>
+            </div>
+            <div class="extra-presets" style="margin-bottom:10px">
+              <span>典型学情数据范例：</span>
+              <button type="button" class="text-link-btn" onclick="fillAnaPreset('math')">五年级数学《小数乘除法》</button>
+              <button type="button" class="text-link-btn" onclick="fillAnaPreset('yuwen')">四年级语文《阅读理解与习作》</button>
+              <button type="button" class="text-link-btn" onclick="fillAnaPreset('english')">六年级英语《一般过去时专项》</button>
+            </div>
+            <div class="field">
+              <label for="anaStats">班级数据与错题概况</label>
+              <textarea id="anaStats" style="min-height:140px">全班共 42 人，平均分 78.6 分，优秀率 38%，及格率 90.5%（4人待及格）。基础概念与积商大小判断正确率 89%；除数是小数的竖式计算正确率仅 61%（常漏写商中间占位的0，或移动小数点位数不一致）；出租车分段计费及“进一法/去尾法”解决问题正确率 68%。</textarea>
+            </div>
+            <div class="field">
+              <label>数据安全与隐私保护说明</label>
+              <input value="🔒 学生个体数据已脱敏匿名化，仅向大模型传输班级汇总统计指标" disabled />
+            </div>
+            <div class="inline-model-bar inline-model-bar-3" style="margin-bottom:14px">
+              <div class="field" style="margin-bottom:0">
+                <label>调用国内大模型</label>
+                <select class="provider-sync-select"></select>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label>🧠 思考等级</label>
+                <select class="thinking-sync-select">
+                  <option value="none">⚡ 关闭思考（极速）</option>
+                  <option value="low">💡 低 · 轻度思考</option>
+                  <option value="high" selected>🧠 高 · 深度思考（推荐）</option>
+                  <option value="max">🔥 极限 · 深度教研</option>
+                </select>
+              </div>
+              <div class="field" style="margin-bottom:0">
+                <label>输出模式</label>
+                <select class="stream-sync-select">
+                  <option value="stream" selected>🌊 实时流式输出</option>
+                  <option value="normal">⚡ 完整一次性返回</option>
+                </select>
+              </div>
+            </div>
+            <button class="primary-btn ai-generate-btn generate-btn" data-kind="analysis">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V4M16 19v-6M22 19H2"/></svg>
+              AI 生成精准学情分析报告
+            </button>
+          </div>
+
+          <div class="result-card">
+            <div class="result-top">
+              <div>
+                <h3>学情诊断与分层教学报告</h3>
+                <span class="result-meta-badge" id="analysisResultBadge">AI 大模型驱动</span>
+              </div>
+              <div class="result-actions">
+                <button class="small-btn save-edit-btn" data-target="analysis">💾 保存修改</button>
+                <button class="small-btn copy-btn">📋 复制</button>
+                <button class="small-btn export-btn">📄 导出 Word</button>
+              </div>
+            </div>
+            <div class="empty-result">
+              <div>
+                <div class="empty-art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 20V9M10 20V4M16 20v-7M22 20H2"/></svg></div>
+                <h4>等待 AI 生成学情分析报告</h4>
+                <p>报告将包含班级整体学情画像、🔴🟠🟢三级知识薄弱点诊断、<br>20分钟靶向讲评微课设计及 ABC 三层补偿巩固题。</p>
+              </div>
+            </div>
+            <div class="generated" id="analysisGenerated"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. 历史记录管理中心 ==================== -->
+      <section id="history" class="page">
+        <div class="workspace-head">
+          <div class="workspace-head-flex">
+            <div>
+              <h1>历史记录管理中心</h1>
+              <p>自动同步保存在本地与 Python 后端数据库。支持按模块/学科筛选、关键词搜索、详情预览、一键回填继续编辑与导出。</p>
+            </div>
+            <div class="history-top-btns">
+              <button class="small-btn" onclick="exportAllHistoryJson()">📦 导出备份 (JSON)</button>
+              <button class="small-btn danger-btn" onclick="clearHistoryRecords()">🗑️ 清空非标星记录</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="history-stats-grid">
+          <div class="panel hist-stat-card"><span class="hist-stat-label">全部历史记录</span><strong id="histCountAll">0</strong><small>含所有备课与分析归档</small></div>
+          <div class="panel hist-stat-card"><span class="hist-stat-label">日常生成（知识库模板）</span><strong id="histCountDaily">0</strong><small>多课型标准详案</small></div>
+          <div class="panel hist-stat-card"><span class="hist-stat-label">AI 大模型定制生成</span><strong id="histCountAi">0</strong><small>AI 备课 / 互动 / 反思 / 学情</small></div>
+          <div class="panel hist-stat-card"><span class="hist-stat-label">⭐ 星标精选收藏</span><strong id="histCountStar">0</strong><small>重点教案与优质报告</small></div>
+        </div>
+
+        <div class="panel" style="margin-top:16px">
+          <div class="history-toolbar">
+            <div class="history-filters">
+              <select id="histFilterKind" onchange="renderHistoryTable()">
+                <option value="all">全部模块类型</option>
+                <option value="lesson_daily">智能备课 · 日常模板</option>
+                <option value="lesson_ai">智能备课 · AI 定制</option>
+                <option value="interaction">课堂互动 Agent</option>
+                <option value="reflect">教学反思 Agent</option>
+                <option value="analysis">学情分析 Agent</option>
+              </select>
+              <select id="histFilterSubject" onchange="renderHistoryTable()">
+                <option value="all">全部学科</option>
+                <option value="语文">语文</option>
+                <option value="数学">数学</option>
+                <option value="英语">英语</option>
+              </select>
+              <select id="histFilterStar" onchange="renderHistoryTable()">
+                <option value="all">全部收藏状态</option>
+                <option value="starred">⭐ 仅看星标收藏</option>
+              </select>
+            </div>
+            <div class="history-search">
+              <input id="histSearchInput" type="search" placeholder="🔍 搜索课题名称、年级、模型或内容摘要..." oninput="renderHistoryTable()" />
+            </div>
+          </div>
+
+          <div style="overflow:auto">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th style="width:36px">收藏</th>
+                  <th>任务名称与摘要</th>
+                  <th>所属模块 / 生成方式</th>
+                  <th>学科 · 年级</th>
+                  <th>调用模型 / 引擎</th>
+                  <th>更新时间</th>
+                  <th style="text-align:right">操作</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <!-- 由 app.js 动态渲染 -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6B. 教材导入与知识库管理模块 ==================== -->
+      <section id="textbook" class="page">
+        <div class="workspace-head">
+          <div class="workspace-head-flex">
+            <div>
+              <h1>教材导入与知识库管理中心 <span class="head-ai-tag">📚 支持 PDF 与 ZIP 批量导入 · 可视化编辑</span></h1>
+              <p>左侧支持上传单个或多个 <code>.pdf</code> 电子课本/教参，或上传包含批量 <code>.pdf</code> 的 <code>.zip</code> 压缩包自动解析入库；右侧支持随时修改、增删和更新现有知识库条目，智能备课实时同步生效。</p>
+            </div>
+            <div class="result-actions">
+              <button type="button" class="small-btn" onclick="exportUpdatedKnowledgeBase()">📦 导出更新后的知识库 (JSON)</button>
+              <button type="button" class="small-btn" onclick="goPage('lesson')">📘 前往智能备课使用 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="work-grid">
+          <!-- 左侧：PDF / ZIP 批量教材上传与智能解析 -->
+          <div class="form-card">
+            <div class="card-badge-head">
+              <h3>① 教材文件上传（支持 .pdf 或批量 .zip）</h3>
+              <span class="tag" id="kbTotalStatsBadge">知识库统计加载中</span>
+            </div>
+
+            <div class="pdf-upload-dropzone" id="kbUploadDropzone">
+              <div class="pdf-upload-icon">📄</div>
+              <h4>点击选择或拖拽上传教材 PDF / 压缩包 (.zip)</h4>
+              <p>支持单本或多本 <code>.pdf</code> 直接上传，也支持将多册 <code>.pdf</code> 打包为 <code>.zip</code> 一次性批量导入解析</p>
+              <label class="primary-btn" style="width:auto;display:inline-flex;padding:10px 20px;margin-top:8px;cursor:pointer">
+                📂 选择 .pdf 或 .zip 教材文件
+                <input type="file" id="kbFileInput" accept=".pdf,.zip,application/pdf,application/zip" multiple hidden onchange="onKbFilesSelected(this)" />
+              </label>
+              <div id="kbSelectedFilesInfo" class="kb-selected-files">暂未选择文件（也可点击下方按钮一键体验模拟导入）</div>
+            </div>
+
+            <div class="generated-title" style="margin-top:14px">默认教材归属设置（若文件名未注明学科/年级时采用）</div>
+            <div class="field-row">
+              <div class="field">
+                <label for="kbImportSubject">默认学科</label>
+                <select id="kbImportSubject">
+                  <option value="语文">语文</option>
+                  <option value="数学">数学</option>
+                  <option value="英语">英语</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="kbImportGrade">默认年级</label>
+                <select id="kbImportGrade">
+                  <option value="一年级">一年级</option>
+                  <option value="二年级">二年级</option>
+                  <option value="三年级" selected>三年级</option>
+                  <option value="四年级">四年级</option>
+                  <option value="五年级">五年级</option>
+                  <option value="六年级">六年级</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="kbImportVolume">默认册次</label>
+                <select id="kbImportVolume">
+                  <option value="上册" selected>上册</option>
+                  <option value="下册">下册</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="kbImportVersion">指定教材版本名称（选填）</label>
+                <input id="kbImportVersion" placeholder="留空则按 PDF 文件名自动识别（如：人教版/校本版）" />
+              </div>
+            </div>
+            <div class="field">
+              <label class="checkbox-inline-label">
+                <input type="checkbox" id="kbLockMeta" />
+                <span>强制使用上方选定的学科、年级和册次（忽略文件名自动推断）</span>
+              </label>
+            </div>
+
+            <div class="btn-row-2">
+              <button type="button" class="primary-btn" id="kbStartUploadBtn" onclick="uploadAndParseTextbookFiles()">
+                🚀 上传并解析导入知识库
+              </button>
+              <button type="button" class="small-btn" onclick="simulateSamplePdfZipImport()" style="font-weight:600">
+                🧪 演示批量 PDF 压缩包导入
+              </button>
+            </div>
+
+            <div class="generated-title" style="margin-top:16px">解析与入库日志</div>
+            <div class="editable" id="kbImportLogBox" style="min-height:120px;max-height:220px;overflow-y:auto;font-size:12px">
+              等待上传 <code>.pdf</code> 或 <code>.zip</code> 教材文件...
+            </div>
+          </div>
+
+          <!-- 右侧：知识库可视化查看、修改与更新中心 -->
+          <div class="result-card" style="position:static;max-height:none">
+            <div class="card-badge-head">
+              <div>
+                <h3>② 知识库在线修改与更新编辑器</h3>
+                <span class="lp-sub">选择任意现有或新导入的教材课题，直接修改知识点、教学目标、重难点或增删课题，保存后智能备课立即生效</span>
+              </div>
+              <div class="result-actions">
+                <button type="button" class="small-btn" onclick="addNewUnitInKbEditor()">➕ 新增单元</button>
+                <button type="button" class="small-btn" onclick="addNewTopicInKbEditor()">➕ 新增课题</button>
+              </div>
+            </div>
+
+            <!-- 级联选择器 -->
+            <div class="field-row">
+              <div class="field">
+                <label for="kbEditSubject">学科</label>
+                <select id="kbEditSubject" onchange="onKbEditSubjectChange()">
+                  <option value="语文">语文</option>
+                  <option value="数学" selected>数学</option>
+                  <option value="英语">英语</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="kbEditGrade">年级</label>
+                <select id="kbEditGrade" onchange="onKbEditGradeChange()"></select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="kbEditVersion">教材版本</label>
+                <select id="kbEditVersion" onchange="onKbEditVersionChange()"></select>
+              </div>
+              <div class="field">
+                <label for="kbEditVolume">册次</label>
+                <select id="kbEditVolume" onchange="onKbEditVolumeChange()">
+                  <option value="上册">上册</option>
+                  <option value="下册">下册</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="kbEditUnit">所属单元</label>
+                <select id="kbEditUnit" onchange="onKbEditUnitChange()"></select>
+              </div>
+              <div class="field">
+                <label for="kbEditTopic">选择要修改的课题</label>
+                <select id="kbEditTopic" onchange="loadSelectedTopicIntoKbForm()"></select>
+              </div>
+            </div>
+
+            <!-- 单元与课题详细字段编辑区 -->
+            <div class="kb-editor-form-box">
+              <div class="field-row">
+                <div class="field">
+                  <label for="kbFormUnitName">单元名称与主题</label>
+                  <input id="kbFormUnitName" placeholder="例如：第一单元 · 大数的认识" />
+                </div>
+                <div class="field">
+                  <label for="kbFormTopicName">课题名称</label>
+                  <input id="kbFormTopicName" placeholder="例如：亿以内数的认识" />
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="kbFormPage">教材起始页码</label>
+                  <input id="kbFormPage" type="number" placeholder="例如：2" />
+                </div>
+                <div class="field">
+                  <label for="kbFormHours">建议课时数</label>
+                  <input id="kbFormHours" placeholder="例如：2" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="kbFormKp">核心知识点（每行一条，日常与AI备课均以此为基准）</label>
+                <textarea id="kbFormKp" style="min-height:72px" placeholder="每行输入一条本课核心知识点..."></textarea>
+              </div>
+              <div class="field">
+                <label for="kbFormObj">教学目标（每行一条）</label>
+                <textarea id="kbFormObj" style="min-height:72px" placeholder="每行输入一条教学目标..."></textarea>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="kbFormKey">教学重点（每行一条）</label>
+                  <textarea id="kbFormKey" style="min-height:66px" placeholder="每行输入一条教学重点..."></textarea>
+                </div>
+                <div class="field">
+                  <label for="kbFormDiff">教学难点（每行一条）</label>
+                  <textarea id="kbFormDiff" style="min-height:66px" placeholder="每行输入一条教学难点..."></textarea>
+                </div>
+              </div>
+              <div class="field">
+                <label for="kbFormExtra">学科扩展资料（数学填练习方向/例题；英语填核心词汇与句型，用分号隔开）</label>
+                <input id="kbFormExtra" placeholder="选填：补充例题、练习方向或核心词汇句型..." />
+              </div>
+
+              <div class="btn-row-2" style="margin-top:12px">
+                <button type="button" class="primary-btn" onclick="saveKbTopicChanges()">
+                  💾 保存修改并更新知识库
+                </button>
+                <button type="button" class="small-btn danger-btn" onclick="deleteCurrentKbTopic()" style="padding:11px">
+                  🗑️ 删除当前课题
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. 大模型 API 配置与分模块个性化规范中心 ==================== -->
+      <section id="apiconfig" class="page">
+        <div class="workspace-head">
+          <h1>大模型 API 配置与分模块生成规范中心</h1>
+          <p>上半部分统一管理<b>豆包、DeepSeek、智谱、通义千问、Kimi</b>等国内主流大模型连接；下半部分为<b>每个模块提供完全独立、互不干涉的生成个性化、偏好设置与教案规范配置</b>。</p>
+        </div>
+
+        <!-- 服务商卡片矩阵 -->
+        <div class="provider-cards-grid" id="providerCardsGrid">
+          <!-- 由 app.js 动态渲染各国内主流大模型卡片 -->
+        </div>
+
+        <div class="work-grid" style="margin-top:18px">
+          <div class="form-card">
+            <div class="card-badge-head">
+              <h3 id="apiConfigFormTitle">① 全局大模型接口与密钥连接配置</h3>
+              <span class="tag" id="apiConfigVendorBadge">DeepSeek</span>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cfgProvider">选择国内大模型服务商</label>
+                <select id="cfgProvider"></select>
+              </div>
+              <div class="field">
+                <label for="cfgCallMode">API 请求路由模式</label>
+                <select id="cfgCallMode">
+                  <option value="backend" selected>🐍 通过 Python 后端代理调用（推荐 · 防跨域）</option>
+                  <option value="direct">🌐 前端浏览器直连调用（纯静态环境备用）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cfgBackendUrl">Python 后端服务地址（运行 <code>python server.py</code> 默认地址）</label>
+              <div class="input-with-btn">
+                <input id="cfgBackendUrl" value="http://127.0.0.1:8000" placeholder="http://127.0.0.1:8000" />
+                <button type="button" class="small-btn" onclick="checkBackendHealth(true)">🔄 检测后端</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cfgBaseUrl">大模型 API Base URL（兼容 OpenAI <code>/chat/completions</code> 协议）</label>
+              <input id="cfgBaseUrl" value="https://api.deepseek.com" />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cfgModelSelect">预设推荐模型</label>
+                <select id="cfgModelSelect"></select>
+              </div>
+              <div class="field">
+                <label for="cfgCustomModel">或手动输入模型 ID / 豆包接入点 (ep-xxxx)</label>
+                <input id="cfgCustomModel" placeholder="留空则使用左侧预设模型；豆包可填 ep-xxxx" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cfgApiKey">API Key 密钥（按服务商独立保存在本地，支持随时切换）</label>
+              <div class="input-with-btn">
+                <input id="cfgApiKey" type="password" placeholder="输入所选服务商的 API Key (如 sk-...)" />
+                <button type="button" class="small-btn" onclick="toggleApiKeyVisibility()">👁️ 显示/隐藏</button>
+              </div>
+              <div class="extra-presets" style="margin-top:6px">
+                <span id="cfgProviderDesc">擅长结构化教案编写与数学逻辑推理。</span>
+                <a id="cfgDocLink" href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer" class="text-link-btn">🔑 前往官方控制台获取 API Key ↗</a>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cfgThinkingEffort">🧠 模型思考等级（DeepSeek V4.1 Flash 官方 <code>thinking / reasoning_effort</code>）</label>
+                <select id="cfgThinkingEffort">
+                  <option value="none">⚡ 关闭思考 (none · max_tokens 8K · 极速直出)</option>
+                  <option value="low">💡 低 · 轻度思考 (low · max_tokens 16K · 快捷均衡)</option>
+                  <option value="high" selected>🧠 高 · 深度思考 (high · max_tokens 32K · 官方默认推荐)</option>
+                  <option value="max">🔥 极限 · 深度教研 (max · max_tokens 64K · 最强推理)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cfgFallback">无密钥时智能兜底策略</label>
+                <select id="cfgFallback">
+                  <option value="true" selected>✅ 未配密钥时自动启用 Python 后端教研引擎</option>
+                  <option value="false">❌ 严格模式（未配密钥时直接报错提示）</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cfgTemperature">非思考模式默认温度 (Temperature: <b id="tempValLabel">0.7</b>，开启思考模式时按官方文档自动忽略)</label>
+              <input id="cfgTemperature" type="range" min="0.1" max="1.2" step="0.05" value="0.7" oninput="document.getElementById('tempValLabel').textContent=this.value" />
+            </div>
+
+            <div class="btn-row-2">
+              <button type="button" class="primary-btn" onclick="saveApiConfigAndToast()">💾 保存全局接口配置</button>
+              <button type="button" class="primary-btn ai-generate-btn" id="testApiConnBtn" onclick="testModelConnection()">🔌 立即测试 API 连通性</button>
+            </div>
+          </div>
+
+          <div class="result-card" style="position:static;max-height:none">
+            <div class="result-top">
+              <h3>API 连通性诊断与在线调试台</h3>
+              <span class="tag" id="apiTestStatusTag">就绪</span>
+            </div>
+            <div class="editable" id="apiDiagnosticBox" style="min-height:150px">
+              <b>📡 当前网关状态：</b><br>
+              • 点击左侧<b>「立即测试 API 连通性」</b>，系统将通过 Python 后端向所选国内大模型发起真实握手请求，并显示响应延迟与模型回复。<br>
+              • 支持<b>豆包（字节火山方舟）、DeepSeek、智谱 GLM（含免费 GLM-4-Flash）、通义千问、Kimi、硅基流动、讯飞星火、腾讯混元</b>全部主流模型一键切换。
+            </div>
+
+            <div class="generated-title" style="margin-top:16px">小学教研 Prompt 快速调试器</div>
+            <div class="field">
+              <textarea id="apiSandboxPrompt" style="min-height:72px" placeholder="输入任意小学教学问题测试当前大模型响应...">请用50字以内，给小学三年级学生设计一个认识“分数 1/2”的趣味导入提问。</textarea>
+            </div>
+            <button type="button" class="small-btn" id="apiSandboxSendBtn" onclick="runApiSandboxPrompt()" style="width:100%;padding:10px;font-weight:600">🚀 发送测试指令到当前大模型</button>
+            <div class="editable" id="apiSandboxOutput" style="margin-top:10px;min-height:95px">等待发送调试指令...</div>
+          </div>
+        </div>
+
+        <!-- 新增：分模块独立生成个性化、偏好与规范设置中心（互不干涉） -->
+        <div class="panel module-prefs-panel" style="margin-top:20px">
+          <div class="card-badge-head">
+            <div>
+              <h3 style="margin:0 0 4px;font-size:17px">② 分模块独立生成个性化与规范设置中心（各模块独立生效 · 互不干涉）</h3>
+              <span class="lp-sub">为「智能备课、课堂互动、教学反思、学情分析、模拟课堂」分别配置专属的模型、温度、结构规范、教学偏好与自定义约束</span>
+            </div>
+            <div class="result-actions">
+              <button type="button" class="small-btn" onclick="resetModulePrefsToDefault()">🔄 恢复默认规范</button>
+              <button type="button" class="primary-btn" style="width:auto;padding:9px 18px" onclick="saveModulePrefsFromUI()">💾 保存所有模块个性化规范</button>
+            </div>
+          </div>
+
+          <!-- 5大模块切换 Tab -->
+          <div class="module-pref-tabs" role="tablist">
+            <button type="button" class="module-pref-tab active" data-mp-tab="lesson" onclick="switchModulePrefTab('lesson')">📘 智能备课规范与偏好</button>
+            <button type="button" class="module-pref-tab" data-mp-tab="interaction" onclick="switchModulePrefTab('interaction')">💬 课堂互动生成设置</button>
+            <button type="button" class="module-pref-tab" data-mp-tab="reflect" onclick="switchModulePrefTab('reflect')">🔍 教学反思诊断设置</button>
+            <button type="button" class="module-pref-tab" data-mp-tab="analysis" onclick="switchModulePrefTab('analysis')">📊 学情分析诊断设置</button>
+            <button type="button" class="module-pref-tab" data-mp-tab="classroom" onclick="switchModulePrefTab('classroom')">🎭 模拟课堂实训设置</button>
+          </div>
+
+          <!-- Tab 1: 智能备课专属偏好与规范设置 -->
+          <div class="module-pref-pane active" id="mpPane_lesson">
+            <div class="mp-grid-3">
+              <div class="field">
+                <label for="mp_lesson_provider">智能备课专属调用模型</label>
+                <select id="mp_lesson_provider" class="mp-provider-select"></select>
+              </div>
+              <div class="field">
+                <label for="mp_lesson_temp">备课独立温度 (<b id="mp_lesson_temp_val">0.65</b> · 兼顾规范与创意)</label>
+                <input id="mp_lesson_temp" type="range" min="0.1" max="1.1" step="0.05" value="0.65" oninput="document.getElementById('mp_lesson_temp_val').textContent=this.value" />
+              </div>
+              <div class="field">
+                <label for="mp_lesson_detail">教案篇幅与详略规范</label>
+                <select id="mp_lesson_detail">
+                  <option value="标准授课详案（约2500字，含教师引导话术与互动设计）" selected>标准授课详案（约2500字 · 含引导话术）</option>
+                  <option value="公开课竞赛级超详案（约3800字，含完整教师逐字稿、预设学生回答与板书推导）">公开课竞赛级超详案（含完整逐字稿与预设生成）</option>
+                  <option value="精简骨干简案（约1200字，突出核心环节框架与重难点）">精简骨干简案（突出核心流程框架）</option>
+                </select>
+              </div>
+            </div>
+            <div class="mp-grid-3">
+              <div class="field">
+                <label for="mp_lesson_goal">教学目标编写规范</label>
+                <select id="mp_lesson_goal">
+                  <option value="2022版义务教育新课标四维核心素养目标" selected>2022版新课标四维核心素养目标（默认）</option>
+                  <option value="经典三维目标（知识与技能、过程与方法、情感态度与价值观）">经典三维目标（知识技能/过程方法/情感态度）</option>
+                  <option value="大单元表现性学习任务群目标">大单元表现性学习任务群目标</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="mp_lesson_leadin">课堂导入偏好设置</label>
+                <select id="mp_lesson_leadin">
+                  <option value="真实生活情境与悬念问题导入" selected>真实生活情境与悬念问题导入</option>
+                  <option value="温故知新闯关挑战导入">温故知新闯关挑战导入</option>
+                  <option value="绘本故事/儿歌谜语/多模态动画导入">绘本故事/儿歌谜语/多模态导入</option>
+                  <option value="新旧知认知冲突激疑导入">新旧知认知冲突激疑导入</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="mp_lesson_org">课堂组织与互动偏好</label>
+                <select id="mp_lesson_org">
+                  <option value="四人异质小组合作探究 + 结构化学习单" selected>四人异质小组合作探究 + 结构化学习单</option>
+                  <option value="三级问题链启发式导学 + 思辨追问">三级问题链启发式导学 + 思辨追问</option>
+                  <option value="任务驱动项目式学习 (PBL) + 成果路演">任务驱动项目式学习 (PBL) + 成果路演</option>
+                  <option value="游戏化积分闯关 + 动手操作体验（适合低中段）">游戏化积分闯关 + 动手操作体验</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label>教案结构必含规范板块开关（日常模板生成与 AI 定制生成均严格遵守）</label>
+              <div class="mp-checkbox-grid" id="mp_lesson_sections">
+                <label class="mp-check-item"><input type="checkbox" value="profile" checked /><span>☑ 学情预设与重难点突破支架</span></label>
+                <label class="mp-check-item"><input type="checkbox" value="prep" checked /><span>☑ 教具/学具与数字化教学准备</span></label>
+                <label class="mp-check-item"><input type="checkbox" value="intent" checked /><span>☑ 教学环节【设计意图】标注</span></label>
+                <label class="mp-check-item"><input type="checkbox" value="dialogue" checked /><span>☑ 教师逐字过渡导语与追问链</span></label>
+                <label class="mp-check-item"><input type="checkbox" value="blackboard" checked /><span>☑ 可视化盒式板书（主板+副板）</span></label>
+                <label class="mp-check-item"><input type="checkbox" value="rubric" checked /><span>☑ “教—学—评”一体化量规表</span></label>
+                <label class="mp-check-item"><input type="checkbox" value="homework" checked /><span>☑ ★/★★/★★★ 三星分层作业</span></label>
+                <label class="mp-check-item"><input type="checkbox" value="reflection" checked /><span>☑ 课后教学反思预设诊断单</span></label>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="mp_lesson_custom">智能备课专属附加规范指令（仅对备课模块生效，不影响其他模块）</label>
+              <textarea id="mp_lesson_custom" style="min-height:62px" placeholder="可输入学校教研组固定教案规范，例如：每个教学环节必须标明精确分钟数；作业设计必须符合“双减”时长要求（一二年级不留书面作业，三至六年级不超过20分钟）...">严格遵循“双减”政策与2022版新课标要求，教学环节过渡自然，突出以学生为主体的探究过程。</textarea>
+            </div>
+          </div>
+
+          <!-- Tab 2: 课堂互动专属个性化设置 -->
+          <div class="module-pref-pane" id="mpPane_interaction">
+            <div class="mp-grid-3">
+              <div class="field">
+                <label for="mp_interaction_provider">课堂互动专属调用模型</label>
+                <select id="mp_interaction_provider" class="mp-provider-select"></select>
+              </div>
+              <div class="field">
+                <label for="mp_interaction_temp">互动独立温度 (<b id="mp_interaction_temp_val">0.80</b> · 激发活动创意)</label>
+                <input id="mp_interaction_temp" type="range" min="0.1" max="1.1" step="0.05" value="0.80" oninput="document.getElementById('mp_interaction_temp_val').textContent=this.value" />
+              </div>
+              <div class="field">
+                <label for="mp_interaction_qchain">问题链设计规范</label>
+                <select id="mp_interaction_qchain">
+                  <option value="四级进阶问题链（事实提取—理解辨析—迁移应用—批判创见）" selected>四级进阶问题链（事实—理解—迁移—批判）</option>
+                  <option value="三级核心问题链（初探感知—深究原理—总结拓展）">三级核心问题链（初探—深究—拓展）</option>
+                  <option value="苏格拉底式正反追问链（暴露迷思概念）">苏格拉底式正反追问链</option>
+                </select>
+              </div>
+            </div>
+            <div class="mp-grid-3">
+              <div class="field">
+                <label for="mp_interaction_group">合作学习分工规范</label>
+                <select id="mp_interaction_group">
+                  <option value="4人异质小组角色卡（组长控时/记录员/检查员/发言人）" selected>4人异质小组角色卡（含防跑题职责）</option>
+                  <option value="同桌2人快速结对互助 (Pair Work / Think-Pair-Share)">同桌2人快速结对 (Think-Pair-Share)</option>
+                  <option value="全班正反方小小辩论赛 / 闯关PK赛">全班正反方小小辩论 / 闯关PK赛</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="mp_interaction_control">小学课堂控场口令风格</label>
+                <select id="mp_interaction_control">
+                  <option value="韵律拍手对答收心口令 + 倒计时铃声" selected>韵律拍手对答收心口令 + 倒计时铃声</option>
+                  <option value="小组黑板夺星积分榜 + 荣誉勋章激励">小组黑板夺星积分榜 + 荣誉勋章激励</option>
+                  <option value="手势静默暗号（1指选A、2指选B、握拳存疑）">手势静默表态暗号（全员无声快检）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="mp_interaction_exit">当堂快检 (Exit Ticket) 规范</label>
+                <select id="mp_interaction_exit">
+                  <option value="必含3分钟出门条快检（2-3道靶向微测题）" selected>必含 3 分钟出门条快检（2-3道微测）</option>
+                  <option value="采用1分钟手势判断或口头接龙快检">采用 1 分钟手势判断或口头接龙快检</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="mp_interaction_custom">课堂互动专属附加规范指令（仅对课堂互动模块生效）</label>
+              <textarea id="mp_interaction_custom" style="min-height:62px" placeholder="可输入针对课堂互动的特殊要求...">每个互动活动必须写出教师可直接念出来的【逐字引导话术】与【学生汇报句式支架】，杜绝空泛描述。</textarea>
+            </div>
+          </div>
+
+          <!-- Tab 3: 教学反思专属个性化设置 -->
+          <div class="module-pref-pane" id="mpPane_reflect">
+            <div class="mp-grid-3">
+              <div class="field">
+                <label for="mp_reflect_provider">教学反思专属调用模型</label>
+                <select id="mp_reflect_provider" class="mp-provider-select"></select>
+              </div>
+              <div class="field">
+                <label for="mp_reflect_temp">反思独立温度 (<b id="mp_reflect_temp_val">0.45</b> · 严谨客观诊断)</label>
+                <input id="mp_reflect_temp" type="range" min="0.1" max="1.1" step="0.05" value="0.45" oninput="document.getElementById('mp_reflect_temp_val').textContent=this.value" />
+              </div>
+              <div class="field">
+                <label for="mp_reflect_strict">诊断评分严格度偏好</label>
+                <select id="mp_reflect_strict">
+                  <option value="标准教研员督导模式（客观均衡，兼顾亮点与痛点）" selected>标准教研员督导模式（客观均衡）</option>
+                  <option value="公开课/教招评委严苛模式（高标准挑刺，直击细节失分点）">公开课/教招评委严苛模式（高标准把关）</option>
+                  <option value="实习导师温和鼓励模式（保护师范生自信，循序渐进给支架）">实习导师温和鼓励模式（适合初学者）</option>
+                </select>
+              </div>
+            </div>
+            <div class="mp-grid-3">
+              <div class="field">
+                <label for="mp_reflect_spec">问题定位与重构规范</label>
+                <select id="mp_reflect_spec">
+                  <option value="必含试讲原话引用定位 + 原片段vs优化片段逐字对比 + 分钟级时间重分配" selected>原话引用 + 逐字对比重构 + 时间重分配</option>
+                  <option value="侧重教学法理论归因 + 新课标理念对照分析">侧重教学法理论归因 + 新课标对照</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="mp_reflect_action">可执行改进方案颗粒度</label>
+                <select id="mp_reflect_action">
+                  <option value="提供3条可直接复制到备课页替换原教案的具体修改方案" selected>3条可直接回填替换原教案的具体方案</option>
+                  <option value="提供5条涵盖导入、追问、板书、展示与总结的全流程改进清单">5条全流程精细改进清单</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="mp_reflect_radar">五维量化雷达图展示</label>
+                <select id="mp_reflect_radar">
+                  <option value="开启五维雷达图与评分条（目标/衔接/提问/时间/教态）" selected>开启五维雷达图与评分条（默认）</option>
+                  <option value="仅展示五维数字评分与文字详评">仅展示数字评分与文字详评</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="mp_reflect_custom">教学反思专属附加规范指令（仅对教学反思模块生效）</label>
+              <textarea id="mp_reflect_custom" style="min-height:62px" placeholder="可输入针对教学反思报告的特殊要求...">重点关注师范生在课堂上是否真正落实了“启发式追问”，对回避学生疑问或时间前松后紧现象给出具体的改写话术。</textarea>
+            </div>
+          </div>
+
+          <!-- Tab 4: 学情分析专属个性化设置 -->
+          <div class="module-pref-pane" id="mpPane_analysis">
+            <div class="mp-grid-3">
+              <div class="field">
+                <label for="mp_analysis_provider">学情分析专属调用模型</label>
+                <select id="mp_analysis_provider" class="mp-provider-select"></select>
+              </div>
+              <div class="field">
+                <label for="mp_analysis_temp">学情独立温度 (<b id="mp_analysis_temp_val">0.35</b> · 数据分析精准)</label>
+                <input id="mp_analysis_temp" type="range" min="0.1" max="1.1" step="0.05" value="0.35" oninput="document.getElementById('mp_analysis_temp_val').textContent=this.value" />
+              </div>
+              <div class="field">
+                <label for="mp_analysis_threshold">薄弱点分级预警阈值规范</label>
+                <select id="mp_analysis_threshold">
+                  <option value="标准阈值：正确率<65%为🔴高危薄弱点，65%-80%为🟠中度薄弱点，>80%为🟢优势掌握点" selected>标准阈值（&lt;65%高危 / 65-80%中度 / &gt;80%优势）</option>
+                  <option value="高标准阈值：正确率<75%为🔴高危薄弱点，75%-88%为🟠中度薄弱点，>88%为🟢优势掌握点">高标准阈值（&lt;75%高危 / 75-88%中度 / &gt;88%优势）</option>
+                </select>
+              </div>
+            </div>
+            <div class="mp-grid-3">
+              <div class="field">
+                <label for="mp_analysis_remedy">讲评与补偿教学偏好</label>
+                <select id="mp_analysis_remedy">
+                  <option value="设计20分钟靶向讲评微课流程 + ABC三层差异化补偿方案" selected>20分钟靶向讲评微课 + ABC三层补偿方案</option>
+                  <option value="侧重小学生认知错因溯源 + 1对1同伴小师傅帮扶处方">认知错因溯源 + 1对1小师傅帮扶处方</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="mp_analysis_variants">同型变式纠错题生成规范</label>
+                <select id="mp_analysis_variants">
+                  <option value="自动围绕最高危薄弱点生成 3 道梯度变式纠错题（附答案与解析）" selected>附带 3 道梯度变式纠错题（含解析）</option>
+                  <option value="自动生成 2 道当堂二次过关同型题">附带 2 道当堂二次过关同型题</option>
+                  <option value="仅输出学情分析与教学调整策略，不附具体题目">仅输出分析与策略，不附题目</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="mp_analysis_tone">学情报告表述规范</label>
+                <select id="mp_analysis_tone">
+                  <option value="数据驱动教研报告风（清晰量化、归因具体、策略可操作）" selected>数据驱动教研报告风（量化可操作）</option>
+                  <option value="质量分析汇报风（适合年级组教研会发言）">质量分析汇报风（适合教研组交流）</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="mp_analysis_custom">学情分析专属附加规范指令（仅对学情分析模块生效）</label>
+              <textarea id="mp_analysis_custom" style="min-height:62px" placeholder="可输入针对学情分析报告的特殊要求...">深入剖析小学生错误背后的算理或语感负迁移根源，给出的讲评对策必须包含直观图示或防错口诀。</textarea>
+            </div>
+          </div>
+
+          <!-- Tab 5: 模拟课堂专属个性化设置 -->
+          <div class="module-pref-pane" id="mpPane_classroom">
+            <div class="mp-grid-3">
+              <div class="field">
+                <label for="mp_classroom_provider">模拟课堂专属调用模型</label>
+                <select id="mp_classroom_provider" class="mp-provider-select"></select>
+              </div>
+              <div class="field">
+                <label for="mp_classroom_temp">课堂互动温度 (<b id="mp_classroom_temp_val">0.85</b> · 童言童语鲜活)</label>
+                <input id="mp_classroom_temp" type="range" min="0.1" max="1.1" step="0.05" value="0.85" oninput="document.getElementById('mp_classroom_temp_val').textContent=this.value" />
+              </div>
+              <div class="field">
+                <label for="mp_classroom_difficulty">课堂突发与追问训练难度</label>
+                <select id="mp_classroom_difficulty">
+                  <option value="标准真实课堂模式（积极抢答、基础困惑与好奇追问均衡出现）" selected>标准真实课堂模式（均衡互动）</option>
+                  <option value="高难度教招面试抗压模式（高频课外追问 + 学生答偏 + 走神突发）">高难度教招面试抗压模式（高频突发）</option>
+                  <option value="新手友好顺畅模式（学生积极配合引导，较少偏题刁难）">新手友好顺畅模式（适合初次试讲）</option>
+                </select>
+              </div>
+            </div>
+            <div class="mp-grid-3">
+              <div class="field">
+                <label for="mp_classroom_count">每轮同时回应的学生人数</label>
+                <select id="mp_classroom_count">
+                  <option value="每轮 2—3 名不同性格学生反应" selected>每轮 2—3 名不同性格学生反应</option>
+                  <option value="每轮 3—4 名在场学生全员反应">每轮 3—4 名在场学生全员反应</option>
+                  <option value="每轮精选 1—2 名代表学生回应">每轮精选 1—2 名代表学生回应</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="mp_classroom_coach">实时实训督导提示条</label>
+                <select id="mp_classroom_coach">
+                  <option value="show" selected>开启实时微格督导点评提示</option>
+                  <option value="hide">隐藏实时提示（仅在结束反思时汇总）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="mp_classroom_style">小学生口吻与神态描写规范</label>
+                <select id="mp_classroom_style">
+                  <option value="附带生动课堂神态动作描写（如高高举手/挠头小声问）+ 符合年级年龄的儿童口吻" selected>附带课堂动作神态描写 + 纯正儿童口吻</option>
+                  <option value="简洁对话模式（仅输出学生台词）">简洁对话模式（仅输出学生台词）</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="mp_classroom_custom">模拟课堂专属附加规范指令（仅对模拟课堂模块生效）</label>
+              <textarea id="mp_classroom_custom" style="min-height:62px" placeholder="可输入对模拟课堂 AI 小学生表现的特殊设定...">严格保持每位小学生鲜明的性格差异，不得用成人化书面语回答。</textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 历史记录详情预览模态框 -->
+  <div class="modal-backdrop" id="historyModal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalHistoryTitle">历史记录详情预览</h3>
+          <span id="modalHistoryMeta" class="lp-sub"></span>
+        </div>
+        <div class="result-actions">
+          <button class="small-btn" id="modalRestoreBtn">✏️ 回填到工作台继续编辑</button>
+          <button class="small-btn" id="modalExportBtn">📄 导出 Word</button>
+          <button class="small-btn" onclick="closeHistoryModal()">✕ 关闭</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modalHistoryBody"></div>
+    </div>
+  </div>
+
+  
+  <!-- AI 学生姓名/性格/头像自定义编辑模态框 -->
+  <div class="modal-backdrop" id="studentEditorModal" hidden>
+    <div class="modal-card" style="width:min(560px,95vw)">
+      <div class="modal-head">
+        <div>
+          <h3 id="studentModalTitle">自定义编辑 AI 学生信息</h3>
+          <span class="lp-sub">可自由修改学生的姓名、性格标签、课堂表现人设与头像（支持预设卡通、Emoji或上传本地图片）</span>
+        </div>
+        <button class="small-btn" onclick="closeStudentEditorModal()">✕ 关闭</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editStudentId" />
+        <div class="field-row">
+          <div class="field">
+            <label for="editStudentName">学生姓名</label>
+            <input id="editStudentName" placeholder="例如：林小满 / 张小宝" />
+          </div>
+          <div class="field">
+            <label for="editStudentTag">性格类型标签</label>
+            <input id="editStudentTag" placeholder="例如：积极型 / 薄弱型 / 爱追问 / 走神型" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="editStudentShortDesc">座右铭 / 简短特征（显示在座位席卡片上）</label>
+          <input id="editStudentShortDesc" placeholder="例如：爱抢答 · 思维快但有时不全" />
+        </div>
+        <div class="field">
+          <label for="editStudentTrait">详细性格与课堂反应设定（将直接作为大模型扮演该学生的 System Prompt）</label>
+          <textarea id="editStudentTrait" style="min-height:76px" placeholder="描述该学生在课堂上面对老师讲课和提问时的具体表现、说话口吻..."></textarea>
+        </div>
+        <div class="field">
+          <label>选择或上传学生头像</label>
+          <div class="avatar-picker-grid" id="studentAvatarPresetGrid"></div>
+          <div class="avatar-custom-upload-row">
+            <input id="editStudentEmoji" placeholder="或输入 Emoji/单字（如 👧 / 🦊 / 满）" style="max-width:220px" oninput="onStudentEmojiInput(this.value)" />
+            <label class="small-btn media-upload-label">
+              🖼️ 上传本地头像图片
+              <input type="file" accept="image/*" hidden onchange="handleStudentAvatarUpload(this)" />
+            </label>
+            <div class="avatar-preview-box" id="editStudentAvatarPreview"></div>
+          </div>
+        </div>
+        <div class="btn-row-2" style="margin-top:16px">
+          <button type="button" class="primary-btn" onclick="saveStudentEditorModal()">💾 保存学生设定</button>
+          <button type="button" class="small-btn danger-btn" id="deleteStudentBtn" onclick="deleteCurrentEditingStudent()" style="padding:12px">🗑️ 删除该学生</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 师范生（用户自己）姓名/签名/头像自定义模态框 -->
+  <div class="modal-backdrop" id="teacherProfileModal" hidden>
+    <div class="modal-card" style="width:min(500px,95vw)">
+      <div class="modal-head">
+        <div>
+          <h3>自定义我的教师名片与头像</h3>
+          <span class="lp-sub">修改后将同步更新侧边栏名片與模拟课堂中的「教师」聊天气泡头像与称呼</span>
+        </div>
+        <button class="small-btn" onclick="closeTeacherProfileModal()">✕ 关闭</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="editTeacherName">我的教师称呼 / 姓名</label>
+          <input id="editTeacherName" placeholder="例如：罗老师 / 曹老师" />
+        </div>
+        <div class="field">
+          <label for="editTeacherRole">身份签名 / 班级职务</label>
+          <input id="editTeacherRole" placeholder="例如：小学教育师范生 · 24级" />
+        </div>
+        <div class="field">
+          <label>选择或上传我的教师头像</label>
+          <div class="avatar-picker-grid" id="teacherAvatarPresetGrid"></div>
+          <div class="avatar-custom-upload-row">
+            <input id="editTeacherEmoji" placeholder="或输入单字/Emoji（如 师 / 👩‍🏫 / 罗）" style="max-width:220px" oninput="onTeacherEmojiInput(this.value)" />
+            <label class="small-btn media-upload-label">
+              🖼️ 上传本地照片/头像
+              <input type="file" accept="image/*" hidden onchange="handleTeacherAvatarUpload(this)" />
+            </label>
+            <div class="avatar-preview-box" id="editTeacherAvatarPreview"></div>
+          </div>
+        </div>
+        <button type="button" class="primary-btn" style="margin-top:14px" onclick="saveTeacherProfileModal()">💾 保存我的教师名片</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="js/state_store.js?v=3.0"></script>
+  <script src="js/k12_catalog.js?v=3.0"></script>
+  <script src="js/classroom_stages.js?v=3.0"></script>
+  <script src="js/lesson_renderer.js?v=4.0"></script>
+  <script src="app.js?v=4.0"></script>
+  <script src="js/k12_controller.js?v=3.0"></script>
+  <script src="js/home_assistant.js?v=3.1"></script>
+</body>
+</html>

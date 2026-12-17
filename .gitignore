@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec
+backend_data/
+*.exe
+*.apk
+node_modules/
+.DS_Store
+Thumbs.db

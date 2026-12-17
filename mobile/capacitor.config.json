@@ -1,0 +1,14 @@
+{
+  "appId": "com.qijiao.agent",
+  "appName": "启教 Agent",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  }
+}
